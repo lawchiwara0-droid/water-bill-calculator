@@ -1,0 +1,6 @@
+{
+  "name": "ZINWA Water Bill Assistant",
+  "description": "Independent water bill estimation tool for Zimbabwean customers using published 1 June 2023 ZINWA reference tariffs, raw water calculator, admin tariff configuration, and test comparison log.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
