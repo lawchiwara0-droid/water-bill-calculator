@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Water Bill Estimator for Zimbabwe</title>
+<meta name="claude:search" content="Consumer water bill estimator for Zimbabwe. Pick a customer category, enter previous and current meter readings, and see an itemised estimate in USD or ZiG using the published 1 June 2023 ZINWA reference tariffs. Includes a how-to-pay sheet with EcoCash, OneMoney, CBZ Touch and bank steps. Independent tool, not an official ZINWA service.">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#0b1f33;--mu:#5b6b7d;--bd:#e3eaf2;--a:#0a84c6;--b:#12b886;--g1:#06324f;--g2:#0a84c6;--warn:#fff6dc;--warnx:#8a5a00;--shadow:0 10px 30px rgba(10,50,90,.10)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07121d;--card:#0e2030;--tx:#eaf3fb;--mu:#93a8bc;--bd:#1b3349;--warn:#2b2410;--warnx:#f2cd7a;--shadow:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#07121d;--card:#0e2030;--tx:#eaf3fb;--mu:#93a8bc;--bd:#1b3349;--warn:#2b2410;--warnx:#f2cd7a;--shadow:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.hero{background:radial-gradient(1200px 400px at 85% -10%,#2ec4f1aa,transparent 60%),linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:28px 20px 90px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:60px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero .in,.wrap{max-width:560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;opacity:.95}
+.drop{width:34px;height:34px;border-radius:12px;background:#ffffff26;display:grid;place-items:center;backdrop-filter:blur(6px);font-size:18px}
+h1{font-size:clamp(26px,7vw,36px);line-height:1.1;margin:18px 0 8px;font-weight:800}
+.hero p{margin:0;opacity:.88;max-width:34ch}
+.wrap{padding:0 16px 40px;margin-top:-64px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mu);margin:0 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin:0 -4px;padding:0 4px 4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--bd);background:transparent;color:var(--tx);padding:10px 14px;border-radius:999px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:.15s}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--g2),var(--b));color:#fff;border-color:transparent;box-shadow:0 6px 16px #0a84c655}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.fld label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin-bottom:6px}
+input,select{width:100%;font:inherit;color:var(--tx);background:transparent;border:1.5px solid var(--bd);border-radius:14px;padding:14px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;transition:.15s}
+input::placeholder{color:var(--mu);font-weight:500}
+input:focus,select:focus,.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #0a84c680;outline-offset:2px;border-color:var(--a)}
+input.sm{font-size:16px;font-weight:600;padding:12px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--bd);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--mu);padding:8px 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--tx);box-shadow:0 2px 8px #0002}
+details{margin-top:14px;border-top:1px dashed var(--bd);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--a)}
+.err{background:#fde8e8;color:#a32020;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.note{background:var(--warn);color:var(--warnx);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
+.total{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.total:before{content:"";position:absolute;width:220px;height:220px;right:-60px;top:-80px;border-radius:50%;background:#ffffff1a}
+.total small{opacity:.8;font-weight:600;letter-spacing:.5px;text-transform:uppercase;font-size:12px}
+.amt{font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin:2px 0}
+.pill{display:inline-block;background:#ffffff26;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;margin-right:6px}
+.bands{margin-top:16px}
+.band{margin-bottom:12px}
+.band .t{display:flex;justify-content:space-between;font-size:14px;gap:10px}.band .t span:first-child{color:var(--mu)}
+.bar{height:8px;border-radius:99px;background:var(--bg);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g2),var(--b));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.ln{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--bd);font-size:15px}
+.cta{width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#12b886,#0a84c6);cursor:pointer;box-shadow:0 10px 24px #12b88655;transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.ghost{border:1.5px solid var(--bd);background:transparent;color:var(--tx);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.foot{font-size:12px;color:var(--mu);text-align:center;margin:8px 8px 0}
+.sheet{position:fixed;inset:0;background:#02101cb3;display:none;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(4px)}
+.sheet.on{display:flex}
+.panel{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ph h2{margin:0;font-size:22px}
+.x{border:0;background:var(--bg);color:var(--tx);width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.ch{border:1.5px solid var(--bd);border-radius:18px;padding:14px;margin-top:12px}
+.ch h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:50%;background:var(--b)}
+.ch ol{margin:6px 0 10px;padding-left:20px;color:var(--mu);font-size:14px}
+.code{font:700 15px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:10px;padding:10px;word-break:break-all;margin:8px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.soon{opacity:.75}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="hero"><div class="in">
+<div class="brand"><span class="drop" aria-hidden="true">💧</span>Water Bill Estimator</div>
+<h1>Know your water bill before it arrives.</h1>
+<p>Enter your meter readings. Get a clear, itemised estimate in seconds.</p>
+</div></header>
+
+<main class="wrap">
+<section class="card" aria-labelledby="s1">
+<p class="lbl" id="s1">1 · Who is the bill for?</p>
+<div class="chips" id="cats" role="group" aria-label="Customer category"></div>
+<div class="row">
+<div class="fld"><label for="prev">Previous reading (m³)</label><input id="prev" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+<div class="fld"><label for="curr">Current reading (m³)</label><input id="curr" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+</div>
+<div style="margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<span class="lbl" style="margin:0">Show in</span>
+<div class="seg" role="group" aria-label="Currency"><button id="cu" aria-pressed="true">USD</button><button id="cz" aria-pressed="false">ZiG</button></div></div>
+<div id="fxbox" style="display:none;margin-top:12px" class="fld"><label for="fx">Exchange rate: ZiG per US$1 (use today’s official rate)</label><input class="sm" id="fx" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. enter current rate"></div>
+<details><summary>More details (optional)</summary>
+<div class="row"><div class="fld"><label for="arr">Arrears (US$)</label><input class="sm" id="arr" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></div>
+<div class="fld"><label for="oth">Other charges (US$)</label><input class="sm" id="oth" type="number" inputmode="decimal" step="any" placeholder="0.00"></div></div>
+<div class="fld" style="margin-top:12px"><label for="bc">Consumption printed on your bill (m³)</label><input class="sm" id="bc" type="number" inputmode="decimal" min="0" step="any" placeholder="Optional cross-check"></div>
+</details>
+<div id="err" class="err" role="alert" hidden></div>
+</section>
+
+<section id="out" hidden aria-live="polite">
+<div class="total"><small>Estimated total</small><div class="amt" id="amt">0.00</div>
+<span class="pill" id="pc"></span><span class="pill" id="pt"></span></div>
+<div class="card" style="margin-top:16px">
+<p class="lbl">How it’s worked out</p>
+<div class="bands" id="bands"></div><div id="lines"></div>
+<div id="notes"></div>
+</div>
+<button class="cta" id="pay">How do I pay my bill?</button>
+<p style="text-align:center;margin:12px 0 0"><a class="ghost" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a></p>
+</section>
+
+<p class="foot">Independent estimate. Not an official ZINWA service, bill or balance. Rates are the published 1 June 2023 ZINWA schedule and may have changed. Fixed charges, levies and minimums are not included, so your real bill may differ.</p>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><div class="panel">
+<div class="ph"><h2 id="sh">Pay your actual bill</h2><button class="x" id="cl" aria-label="Close">×</button></div>
+<div class="note" style="margin-top:0"><b>This app does not take payments.</b> Pay the amount printed on your ZINWA bill (not this estimate) using one of ZINWA’s own channels.</div>
+<div class="ch"><h3><span class="dot"></span>EcoCash</h3>
+<ol><li>Enter your biller code (on your bill, or ask ZINWA).</li><li>Tap Dial, then follow the menu and enter your account number and the bill amount.</li></ol>
+<input class="sm" id="bill" inputmode="numeric" placeholder="Biller code, e.g. 5 digits" aria-label="Biller code">
+<div class="code" id="dial">*151*2*1*1*&lt;biller code&gt;#</div>
+<div class="acts"><a class="ghost" id="tel">Dial now</a><button class="ghost" id="cp">Copy code</button></div><div class="sm foot" id="cps" style="text-align:left"></div></div>
+<div class="ch"><h3><span class="dot"></span>OneMoney</h3>
+<ol><li>Dial <b>*554#</b></li><li>Choose ZINWA and follow the prompts.</li></ol>
+<a class="ghost" href="tel:*554%23">Dial *554#</a></div>
+<div class="ch"><h3><span class="dot"></span>CBZ Touch</h3><ol><li>Open the CBZ Touch app, choose bill payments, and select ZINWA (postpaid meters).</li></ol></div>
+<div class="ch"><h3><span class="dot"></span>Bank transfer</h3><ol><li>Use the bank details and reference printed on your bill.</li></ol></div>
+<div class="ch soon"><h3><span class="dot" style="background:#98a6b5"></span>ZIPIT · Visa · Mastercard</h3><ol><li>Not confirmed as a direct ZINWA channel. Ask ZINWA before paying this way.</li></ol></div>
+<p class="foot">Channel steps follow ZINWA’s published payment options and can change. Check your bill or ZINWA’s website if a step differs.</p>
+</div></div>
+
+<script>
+const CATS={Domestic:{u:[10,20,30,40,50,null],r:[1.04,1.66,1.80,1.94,2.08,2.15]},
+Government:{u:[10,20,30,40,50,null],r:[1.66,1.80,1.94,2.08,2.15,2.21]},
+Parastatals:{u:[10,20,30,40,50,null],r:[1.66,1.80,1.94,2.08,2.15,2.21]},
+Business:{u:[25,50,100,null],r:[1.52,1.66,2.08,2.77]},
+Institutions:{u:[25,50,100,null],r:[1.52,1.66,2.08,2.21]},
+Industry:{u:[null],r:[2.77]},Mines:{u:[null],r:[2.77]}};
+const $=i=>document.getElementById(i),r2=x=>Math.round((x+Number.EPSILON)*100)/100,r3=x=>Math.round((x+Number.EPSILON)*1000)/1000;
+let cat="Domestic",cur="USD",shown=0,last=null;
+try{const s=JSON.parse(localStorage.getItem("wbe_v1")||"{}");if(CATS[s.cat])cat=s.cat;if(s.fx)$("fx").value=s.fx;if(s.cur==="ZiG")cur="ZiG";}catch(e){}
+const money=(v,c)=>(c==="USD"?"US$":"ZiG ")+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){try{localStorage.setItem("wbe_v1",JSON.stringify({cat,cur,fx:$("fx").value}))}catch(e){}}
+function drawCats(){$("cats").innerHTML="";Object.keys(CATS).forEach(n=>{const b=document.createElement("button");b.className="chip";b.textContent=n;b.setAttribute("aria-pressed",n===cat);b.onclick=()=>{cat=n;save();drawCats();calc()};$("cats").appendChild(b)})}
+function setCur(c){cur=c;$("cu").setAttribute("aria-pressed",c==="USD");$("cz").setAttribute("aria-pressed",c==="ZiG");$("fxbox").style.display=c==="ZiG"?"block":"none";save();calc()}
+$("cu").onclick=()=>setCur("USD");$("cz").onclick=()=>setCur("ZiG");
+["prev","curr","fx","arr","oth","bc"].forEach(i=>$(i).addEventListener("input",()=>{save();calc()}));
+function num(i){const v=$(i).value.trim();return v===""?null:Number(v)}
+function fail(m){$("err").textContent=m;$("err").hidden=!m;if(m)$("out").hidden=true}
+function calc(){
+ const p=num("prev"),c=num("curr");fail("");
+ if(p===null||c===null){$("out").hidden=true;return}
+ if(p<0||c<0||!isFinite(p)||!isFinite(c))return fail("Readings must be zero or more.");
+ if(c<p)return fail("Your current reading is lower than the previous one. Check for a typing slip, or a replaced or reset meter.");
+ const fx=num("fx");let rate=1;
+ if(cur==="ZiG"){if(!fx||fx<=0)return fail("Enter the ZiG exchange rate to see the estimate in ZiG.");rate=fx}
+ const cons=r3(c-p),B=CATS[cat];let from=0,lines=[];
+ B.u.forEach((u,i)=>{const up=u===null?Infinity:u,used=Math.min(cons,up)-from;if(used>0)lines.push({n:i+1,used:r3(used),rate:B.r[i],usd:r2(used*B.r[i]),amt:r2(r2(used*B.r[i])*rate)});from=up});
+ const arr=r2((num("arr")||0)*rate),oth=r2((num("oth")||0)*rate),water=r2(lines.reduce((s,l)=>s+l.amt,0)),total=r2(water+arr+oth);
+ const notes=[],bc=num("bc");
+ if(bc!==null&&Math.abs(bc-cons)>0.0005)notes.push("Your bill shows "+bc+" m³ but your readings give "+cons+" m³. Check the readings first; the difference is not a tariff issue.");
+ if(cons>100)notes.push("That is a lot of water for one bill. Double-check both readings, and look for leaks.");
+ last={total,cons};render(lines,water,arr,oth,total,cons,notes);
+}
+function render(lines,water,arr,oth,total,cons,notes){
+ $("out").hidden=false;$("pc").textContent=cons.toFixed(2)+" m³ used";$("pt").textContent=cat;
+ const mx=Math.max(...lines.map(l=>l.amt),0.01);
+ $("bands").innerHTML=lines.length?lines.map(l=>`<div class="band"><div class="t"><span>${l.used.toFixed(2)} m³ at US$${l.rate.toFixed(2)}</span><b>${money(l.amt,cur)}</b></div><div class="bar"><i style="width:${Math.max(4,l.amt/mx*100)}%"></i></div></div>`).join(""):'<p class="sm" style="color:var(--mu)">No water used this period.</p>';
+ let h=`<div class="ln"><span>Water charges</span><b>${money(water,cur)}</b></div>`;
+ if(arr)h+=`<div class="ln"><span>Arrears</span><b>${money(arr,cur)}</b></div>`;if(oth)h+=`<div class="ln"><span>Other charges</span><b>${money(oth,cur)}</b></div>`;
+ $("lines").innerHTML=h;$("notes").innerHTML=notes.map(n=>`<div class="note">${esc(n)}</div>`).join("");
+ countTo(total);
+ $("wa").href="https://wa.me/?text="+encodeURIComponent("My estimated water bill ("+cat+", "+cons.toFixed(2)+" m³): "+money(total,cur)+". Independent estimate, not an official ZINWA bill.");
+}
+function countTo(t){const a=shown,d=t-a;if(matchMedia("(prefers-reduced-motion:reduce)").matches||Math.abs(d)<0.01){shown=t;$("amt").textContent=money(t,cur);return}
+ const s=performance.now();(function f(n){const k=Math.min(1,(n-s)/450),e=1-Math.pow(1-k,3);shown=a+d*e;$("amt").textContent=money(shown,cur);if(k<1)requestAnimationFrame(f);else{shown=t;$("amt").textContent=money(t,cur)}})(s)}
+// pay sheet
+function dial(){const c=$("bill").value.replace(/\D/g,"");const s="*151*2*1*1*"+(c||"<biller code>")+"#";$("dial").textContent=s;$("tel").setAttribute("href",c?"tel:"+encodeURIComponent(s):"#");$("tel").style.opacity=c?1:.5;return c?s:""}
+$("bill").addEventListener("input",dial);
+$("pay").onclick=()=>{$("sheet").classList.add("on");dial();$("cl").focus()};
+function closeS(){$("sheet").classList.remove("on");$("pay").focus()}
+$("cl").onclick=closeS;$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeS()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sheet").classList.contains("on"))closeS()});
+$("cp").onclick=async()=>{const s=dial();if(!s){$("cps").textContent="Enter your biller code first.";return}
+ try{await navigator.clipboard.writeText(s);$("cps").textContent="Copied. Paste it into your phone dialler."}catch(e){$("cps").textContent="Couldn’t copy automatically. Select the code above and copy it."}};
+setCur(cur);drawCats();dial();calc();
+</script></body></html>

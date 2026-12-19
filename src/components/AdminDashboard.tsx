@@ -297,7 +297,7 @@ export function AdminDashboard({
         <button
           type="button"
           onClick={() => setConfirmResetOpen(true)}
-          className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 text-xs font-semibold text-ink-muted hover:text-ink bg-white border border-line-strong rounded-lg transition-colors cursor-pointer self-start sm:self-auto whitespace-nowrap"
+          className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 text-xs font-semibold text-ink-muted hover:text-ink bg-surface border border-line-strong rounded-lg transition-colors cursor-pointer self-start sm:self-auto whitespace-nowrap"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Restore 2023 Reference
@@ -324,7 +324,7 @@ export function AdminDashboard({
               onClick={() => setActiveTab(tab.id)}
               className={`px-3.5 py-2 min-h-[38px] text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === tab.id
-                  ? 'bg-white text-brand shadow-xs'
+                  ? 'bg-surface text-brand shadow-xs'
                   : 'text-ink-muted hover:text-ink'
               }`}
             >
@@ -336,7 +336,7 @@ export function AdminDashboard({
 
       {/* Save Version bar for tariff tabs */}
       {(activeTab === 'standard' || activeTab === 'raw' || activeTab === 'charges') && (
-        <div className="bg-white border border-line rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-end gap-3">
+        <div className="bg-surface border border-line rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-end gap-3">
           <div className="flex-1 min-w-0">
             <label htmlFor="version-label" className="block text-xs font-semibold text-ink mb-1">
               New tariff version label
@@ -347,7 +347,7 @@ export function AdminDashboard({
               value={versionInput}
               onChange={(e) => setVersionInput(e.target.value)}
               placeholder={`e.g. Custom v${scheduleHistory.length + 1} (Bill Test)`}
-              className="w-full min-h-[42px] px-3 py-2 text-sm bg-white border border-line-strong rounded-lg text-ink"
+              className="w-full min-h-[42px] px-3 py-2 text-sm bg-surface border border-line-strong rounded-lg text-ink"
             />
           </div>
           <div className="w-full lg:w-48">
@@ -359,7 +359,7 @@ export function AdminDashboard({
               type="date"
               value={effectiveDateInput}
               onChange={(e) => setEffectiveDateInput(e.target.value)}
-              className="w-full min-h-[42px] px-3 py-2 text-sm bg-white border border-line-strong rounded-lg text-ink"
+              className="w-full min-h-[42px] px-3 py-2 text-sm bg-surface border border-line-strong rounded-lg text-ink"
             />
           </div>
           <button
@@ -376,7 +376,7 @@ export function AdminDashboard({
       {activeTab === 'standard' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Category list */}
-          <aside className="lg:col-span-4 bg-white border border-line rounded-xl overflow-hidden">
+          <aside className="lg:col-span-4 bg-surface border border-line rounded-xl overflow-hidden">
             <div className="px-4 py-3 border-b border-line flex items-center justify-between">
               <h2 className="text-sm font-semibold text-ink">Customer categories</h2>
               <button
@@ -416,7 +416,7 @@ export function AdminDashboard({
 
           {/* Selected category editor */}
           {selectedCategory && (
-            <section className="lg:col-span-8 bg-white border border-line rounded-xl p-5 sm:p-6 space-y-5">
+            <section className="lg:col-span-8 bg-surface border border-line rounded-xl p-5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <h2 className="text-base font-bold text-ink">Edit: {selectedCategory.name}</h2>
                 {draft.standardCategories.length > 1 && (
@@ -440,7 +440,7 @@ export function AdminDashboard({
                     onChange={(e) =>
                       updateCategory(selectedCategory.id, (c) => ({ ...c, name: e.target.value }))
                     }
-                    className="w-full min-h-[42px] px-3 py-2 text-sm bg-white border border-line-strong rounded-lg text-ink"
+                    className="w-full min-h-[42px] px-3 py-2 text-sm bg-surface border border-line-strong rounded-lg text-ink"
                   />
                 </div>
                 <div>
@@ -455,7 +455,7 @@ export function AdminDashboard({
                         method: e.target.value as TariffMethod,
                       }))
                     }
-                    className="w-full min-h-[42px] px-3 py-2 text-sm bg-white border border-line-strong rounded-lg text-ink"
+                    className="w-full min-h-[42px] px-3 py-2 text-sm bg-surface border border-line-strong rounded-lg text-ink"
                   >
                     <option value="progressive">Progressive bands (stepped)</option>
                     <option value="whole-band">Whole-band rate (highest reached band)</option>
@@ -475,7 +475,7 @@ export function AdminDashboard({
                         description: e.target.value,
                       }))
                     }
-                    className="w-full min-h-[42px] px-3 py-2 text-sm bg-white border border-line-strong rounded-lg text-ink"
+                    className="w-full min-h-[42px] px-3 py-2 text-sm bg-surface border border-line-strong rounded-lg text-ink"
                   />
                 </div>
                 <label className="flex items-center gap-2.5 text-sm text-ink pt-5 cursor-pointer select-none">
@@ -553,7 +553,7 @@ export function AdminDashboard({
                                         blockSize: Number.isFinite(val) && val > 0 ? val : 1,
                                       });
                                     }}
-                                    className="w-24 min-h-[38px] px-2.5 py-1.5 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-md"
+                                    className="w-24 min-h-[38px] px-2.5 py-1.5 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-md"
                                   />
                                 )}
                               </td>
@@ -570,7 +570,7 @@ export function AdminDashboard({
                                       rateUsd: Number.isFinite(val) && val >= 0 ? val : 0,
                                     });
                                   }}
-                                  className="w-28 min-h-[38px] px-2.5 py-1.5 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-md"
+                                  className="w-28 min-h-[38px] px-2.5 py-1.5 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-md"
                                 />
                               </td>
                               <td className="py-2 pl-2 text-right">
@@ -622,7 +622,7 @@ export function AdminDashboard({
                         fixedChargeUsd: Number(e.target.value) || 0,
                       }))
                     }
-                    className="w-full min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
+                    className="w-full min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
                   />
                   <p className="text-xs text-ink-subtle">Disabled by default until verified.</p>
                 </div>
@@ -654,7 +654,7 @@ export function AdminDashboard({
                         minimumChargeUsd: Number(e.target.value) || 0,
                       }))
                     }
-                    className="w-full min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
+                    className="w-full min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
                   />
                   <p className="text-xs text-ink-subtle">Disabled by default until verified.</p>
                 </div>
@@ -666,7 +666,7 @@ export function AdminDashboard({
 
       {/* TAB 2: Raw Water Rates */}
       {activeTab === 'raw' && (
-        <section className="bg-white border border-line rounded-xl p-5 sm:p-6 space-y-4">
+        <section className="bg-surface border border-line rounded-xl p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-ink">Raw water rates (USD per ML)</h2>
@@ -704,7 +704,7 @@ export function AdminDashboard({
                         onChange={(e) =>
                           handleUpdateRawCategory(cat.id, { name: e.target.value })
                         }
-                        className="w-full min-w-[200px] min-h-[38px] px-2.5 py-1.5 text-sm bg-white border border-line-strong rounded-md"
+                        className="w-full min-w-[200px] min-h-[38px] px-2.5 py-1.5 text-sm bg-surface border border-line-strong rounded-md"
                       />
                     </td>
                     <td className="py-2.5 px-2">
@@ -718,7 +718,7 @@ export function AdminDashboard({
                             rateUsdPerMl: Number(e.target.value) || 0,
                           })
                         }
-                        className="w-28 min-h-[38px] px-2.5 py-1.5 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-md"
+                        className="w-28 min-h-[38px] px-2.5 py-1.5 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-md"
                       />
                     </td>
                     <td className="py-2.5 px-2">
@@ -752,7 +752,7 @@ export function AdminDashboard({
 
       {/* TAB 3: Global Charges & Levies */}
       {activeTab === 'charges' && (
-        <div className="bg-white border border-line rounded-xl p-5 sm:p-6 space-y-6">
+        <div className="bg-surface border border-line rounded-xl p-5 sm:p-6 space-y-6">
           <div className="px-4 py-3 bg-notice-bg border border-notice-border rounded-lg text-xs text-notice-ink">
             Unverified charges and levies are disabled by default. Only enable charges that you have
             verified against actual ZINWA customer bills.
@@ -789,7 +789,7 @@ export function AdminDashboard({
                     }))
                   }
                   placeholder="Charge name"
-                  className="min-h-[40px] px-3 py-2 text-sm bg-white border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
+                  className="min-h-[40px] px-3 py-2 text-sm bg-surface border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
                 />
                 <input
                   type="number"
@@ -807,7 +807,7 @@ export function AdminDashboard({
                     }))
                   }
                   placeholder="USD amount"
-                  className="min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
+                  className="min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
                 />
               </div>
             </div>
@@ -842,7 +842,7 @@ export function AdminDashboard({
                     }))
                   }
                   placeholder="Charge name"
-                  className="min-h-[40px] px-3 py-2 text-sm bg-white border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
+                  className="min-h-[40px] px-3 py-2 text-sm bg-surface border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
                 />
                 <input
                   type="number"
@@ -860,7 +860,7 @@ export function AdminDashboard({
                     }))
                   }
                   placeholder="USD minimum"
-                  className="min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
+                  className="min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-lg disabled:bg-surface-subtle disabled:text-ink-subtle"
                 />
               </div>
             </div>
@@ -909,7 +909,7 @@ export function AdminDashboard({
                         type="text"
                         value={levy.name}
                         onChange={(e) => handleUpdateLevy(levy.id, { name: e.target.value })}
-                        className="w-full min-h-[38px] px-2.5 py-1.5 text-sm bg-white border border-line-strong rounded-md"
+                        className="w-full min-h-[38px] px-2.5 py-1.5 text-sm bg-surface border border-line-strong rounded-md"
                       />
                     </div>
                     <div className="sm:col-span-3">
@@ -920,7 +920,7 @@ export function AdminDashboard({
                             appliesTo: e.target.value as LevyConfig['appliesTo'],
                           })
                         }
-                        className="w-full min-h-[38px] px-2.5 py-1.5 text-sm bg-white border border-line-strong rounded-md"
+                        className="w-full min-h-[38px] px-2.5 py-1.5 text-sm bg-surface border border-line-strong rounded-md"
                       >
                         <option value="standard">Standard water</option>
                         <option value="raw">Raw water</option>
@@ -935,7 +935,7 @@ export function AdminDashboard({
                             type: e.target.value as LevyConfig['type'],
                           })
                         }
-                        className="w-full min-h-[38px] px-2.5 py-1.5 text-sm bg-white border border-line-strong rounded-md"
+                        className="w-full min-h-[38px] px-2.5 py-1.5 text-sm bg-surface border border-line-strong rounded-md"
                       >
                         <option value="percentage">% of charges</option>
                         <option value="fixed">Fixed USD</option>
@@ -950,7 +950,7 @@ export function AdminDashboard({
                         onChange={(e) =>
                           handleUpdateLevy(levy.id, { value: Number(e.target.value) || 0 })
                         }
-                        className="w-full min-h-[38px] px-2.5 py-1.5 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-md"
+                        className="w-full min-h-[38px] px-2.5 py-1.5 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-md"
                       />
                     </div>
                     <div className="sm:col-span-1 flex justify-end">
@@ -974,7 +974,7 @@ export function AdminDashboard({
       {/* TAB 4: Exchange Rate */}
       {activeTab === 'exchange' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <section className="lg:col-span-6 bg-white border border-line rounded-xl p-5 sm:p-6 space-y-4">
+          <section className="lg:col-span-6 bg-surface border border-line rounded-xl p-5 sm:p-6 space-y-4">
             <div>
               <h2 className="text-base font-bold text-ink">RBZ exchange rate configuration</h2>
               <p className="text-xs text-ink-muted mt-1 leading-relaxed">
@@ -996,7 +996,7 @@ export function AdminDashboard({
                 value={rateInput}
                 onChange={(e) => setRateInput(e.target.value)}
                 placeholder="Enter official RBZ ZiG per US$1 rate"
-                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-lg text-ink"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-lg text-ink"
               />
             </div>
 
@@ -1010,7 +1010,7 @@ export function AdminDashboard({
                 value={rateSourceInput}
                 onChange={(e) => setRateSourceInput(e.target.value)}
                 placeholder="e.g. RBZ Official Interbank Mid-Rate"
-                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-line-strong rounded-lg text-ink"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-surface border border-line-strong rounded-lg text-ink"
               />
             </div>
 
@@ -1023,7 +1023,7 @@ export function AdminDashboard({
                 type="date"
                 value={rateDateInput}
                 onChange={(e) => setRateDateInput(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-line-strong rounded-lg text-ink"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-surface border border-line-strong rounded-lg text-ink"
               />
             </div>
 
@@ -1038,7 +1038,7 @@ export function AdminDashboard({
             </button>
           </section>
 
-          <section className="lg:col-span-6 bg-white border border-line rounded-xl p-5 sm:p-6 space-y-4">
+          <section className="lg:col-span-6 bg-surface border border-line rounded-xl p-5 sm:p-6 space-y-4">
             <h2 className="text-base font-bold text-ink">Current &amp; recent exchange rates</h2>
             {exchangeRate.zigPerUsd !== null ? (
               <div className="p-4 bg-brand-soft/60 rounded-lg border border-brand-border/60">
@@ -1084,7 +1084,7 @@ export function AdminDashboard({
 
       {/* TAB 5: Tariff Version History */}
       {activeTab === 'versions' && (
-        <section className="bg-white border border-line rounded-xl p-5 sm:p-6 space-y-4">
+        <section className="bg-surface border border-line rounded-xl p-5 sm:p-6 space-y-4">
           <div>
             <h2 className="text-base font-bold text-ink">Saved tariff versions</h2>
             <p className="text-xs text-ink-muted mt-0.5">
@@ -1134,7 +1134,7 @@ export function AdminDashboard({
           onClick={() => setConfirmResetOpen(false)}
         >
           <div
-            className="w-full max-w-md bg-white rounded-xl border border-line p-5 space-y-4"
+            className="w-full max-w-md bg-surface rounded-xl border border-line p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div>
@@ -1151,7 +1151,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setConfirmResetOpen(false)}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium text-ink bg-white border border-line-strong rounded-lg cursor-pointer"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium text-ink bg-surface border border-line-strong rounded-lg cursor-pointer"
               >
                 Cancel
               </button>

@@ -124,6 +124,10 @@ export interface CalculationResult {
   arrearsOriginal: number;
   arrearsCurrency: Currency;
   arrearsUsd: number;
+  otherChargesUsd?: number;
+  otherChargesDisplay?: number;
+  customerName?: string;
+  accountNumber?: string;
   totalUsd: number;
   totalZig: number | null;
   subtotalDisplay: number;
@@ -145,6 +149,8 @@ export interface TestLogEntry {
   createdAt: string;
   waterType: WaterType;
   categoryName: string;
+  customerName?: string;
+  accountNumber?: string;
   previousReading: number | null;
   currentReading: number | null;
   consumption: number;

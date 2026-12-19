@@ -21,7 +21,7 @@ export function ReferenceModal({ open, onClose }: ReferenceModalProps) {
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-3xl max-h-[88vh] bg-white rounded-t-2xl sm:rounded-xl border border-line flex flex-col overflow-hidden"
+        className="w-full sm:max-w-3xl max-h-[88vh] bg-surface rounded-t-2xl sm:rounded-xl border border-line flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-line">

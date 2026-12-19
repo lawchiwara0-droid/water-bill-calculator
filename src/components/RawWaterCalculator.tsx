@@ -111,7 +111,7 @@ export function RawWaterCalculator({
         {/* Form */}
         <section
           aria-label="Raw water inputs"
-          className="lg:col-span-5 bg-white border border-line rounded-xl p-5 sm:p-6 space-y-5"
+          className="lg:col-span-5 bg-surface border border-line rounded-xl p-5 sm:p-6 space-y-5"
         >
           <div>
             <label htmlFor="raw-category" className="block text-sm font-semibold text-ink mb-1.5">
@@ -121,7 +121,7 @@ export function RawWaterCalculator({
               id="raw-category"
               value={resolvedCategoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-line-strong rounded-lg text-ink"
+              className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-surface border border-line-strong rounded-lg text-ink"
             >
               {activeCategories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
@@ -144,7 +144,7 @@ export function RawWaterCalculator({
               value={volumeInput}
               onChange={(e) => setVolumeInput(e.target.value)}
               placeholder="e.g. 10"
-              className="w-full min-h-[44px] px-3.5 py-2.5 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-lg text-ink"
+              className="w-full min-h-[44px] px-3.5 py-2.5 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-lg text-ink"
             />
             <p className="text-xs text-ink-subtle mt-1.5">
               1 million litres (ML) equals 1,000 m³.
@@ -163,7 +163,7 @@ export function RawWaterCalculator({
                   onClick={() => setResultCurrency(currency)}
                   className={`min-h-[40px] px-3 py-2 text-sm font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                     resultCurrency === currency
-                      ? 'bg-white text-brand shadow-xs'
+                      ? 'bg-surface text-brand shadow-xs'
                       : 'text-ink-muted hover:text-ink'
                   }`}
                 >
@@ -200,13 +200,13 @@ export function RawWaterCalculator({
                 value={arrearsInput}
                 onChange={(e) => setArrearsInput(e.target.value)}
                 placeholder="0.00"
-                className="flex-1 min-w-0 min-h-[44px] px-3.5 py-2.5 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-lg text-ink"
+                className="flex-1 min-w-0 min-h-[44px] px-3.5 py-2.5 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-lg text-ink"
               />
               <select
                 aria-label="Raw water arrears currency"
                 value={arrearsCurrency}
                 onChange={(e) => setArrearsCurrency(e.target.value as Currency)}
-                className="w-28 min-h-[44px] px-3 py-2.5 text-sm font-medium bg-white border border-line-strong rounded-lg text-ink"
+                className="w-28 min-h-[44px] px-3 py-2.5 text-sm font-medium bg-surface border border-line-strong rounded-lg text-ink"
               >
                 <option value="USD">USD</option>
                 <option value="ZiG">ZiG</option>
@@ -220,7 +220,7 @@ export function RawWaterCalculator({
           <section
             aria-label="Raw water estimate"
             aria-live="polite"
-            className="bg-white border border-line rounded-xl overflow-hidden"
+            className="bg-surface border border-line rounded-xl overflow-hidden"
           >
             {!outcome.ok ? (
               <div className="p-6 space-y-4">
@@ -361,7 +361,7 @@ export function RawWaterCalculator({
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-ink bg-white border border-line-strong hover:bg-surface-subtle rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-ink bg-surface border border-line-strong hover:bg-surface-subtle rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                     >
                       {copied ? (
                         <>
@@ -382,7 +382,7 @@ export function RawWaterCalculator({
           </section>
 
           {/* Compact active raw water rate schedule */}
-          <section className="bg-white border border-line rounded-xl p-5 sm:p-6">
+          <section className="bg-surface border border-line rounded-xl p-5 sm:p-6">
             <h2 className="text-sm font-semibold text-ink mb-3">
               Active raw water rate table (USD per million litres)
             </h2>

@@ -139,7 +139,7 @@ export function TestLogView({
             <button
               type="button"
               onClick={() => setConfirmClearOpen(true)}
-              className="min-h-[42px] px-3.5 py-2 text-sm font-medium text-danger bg-white border border-line hover:bg-danger-bg rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[42px] px-3.5 py-2 text-sm font-medium text-danger bg-surface border border-line hover:bg-danger-bg rounded-lg transition-colors cursor-pointer whitespace-nowrap"
             >
               Clear Log
             </button>
@@ -148,7 +148,7 @@ export function TestLogView({
       </div>
 
       {/* Summary metrics strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 bg-white border border-line rounded-xl divide-y lg:divide-y-0 lg:divide-x divide-line overflow-hidden">
+      <div className="grid grid-cols-2 lg:grid-cols-4 bg-surface border border-line rounded-xl divide-y lg:divide-y-0 lg:divide-x divide-line overflow-hidden">
         <div className="p-4 sm:p-5">
           <p className="text-xs text-ink-subtle">Saved estimates</p>
           <p className="text-2xl font-bold font-mono tabular-nums text-ink mt-1">{stats.total}</p>
@@ -187,7 +187,7 @@ export function TestLogView({
                 type="button"
                 onClick={() => setFilter(tab.id)}
                 className={`px-3.5 py-1.5 min-h-[36px] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                  filter === tab.id ? 'bg-white text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
+                  filter === tab.id ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 {tab.label}
@@ -202,7 +202,7 @@ export function TestLogView({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter category, version, or note"
-              className="w-full min-h-[42px] pl-9 pr-3 py-2 text-sm bg-white border border-line-strong rounded-lg text-ink"
+              className="w-full min-h-[42px] pl-9 pr-3 py-2 text-sm bg-surface border border-line-strong rounded-lg text-ink"
             />
           </div>
         </div>
@@ -210,7 +210,7 @@ export function TestLogView({
 
       {/* Empty state */}
       {entries.length === 0 ? (
-        <div className="bg-white border border-line rounded-xl p-8 sm:p-12 text-center space-y-3">
+        <div className="bg-surface border border-line rounded-xl p-8 sm:p-12 text-center space-y-3">
           <h2 className="text-lg font-semibold text-ink">No saved calculations yet</h2>
           <p className="text-sm text-ink-muted max-w-md mx-auto">
             Run an estimate in the Standard Water or Raw Water calculator, then click “Save to Test
@@ -227,13 +227,13 @@ export function TestLogView({
           </div>
         </div>
       ) : filteredEntries.length === 0 ? (
-        <div className="bg-white border border-line rounded-xl p-8 text-center">
+        <div className="bg-surface border border-line rounded-xl p-8 text-center">
           <p className="text-sm text-ink-muted">No saved estimates match your current filter.</p>
         </div>
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden md:block bg-white border border-line rounded-xl overflow-x-auto">
+          <div className="hidden md:block bg-surface border border-line rounded-xl overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-line bg-surface-subtle/60 text-left text-xs font-semibold text-ink-subtle">
@@ -268,6 +268,16 @@ export function TestLogView({
                     <tr key={entry.id} className="hover:bg-surface-subtle/40 transition-colors">
                       <td className="py-3 px-4">
                         <div className="font-semibold text-ink">{entry.categoryName}</div>
+                        {(entry.customerName || entry.accountNumber) && (
+                          <div className="text-xs text-ink-muted mt-0.5 truncate max-w-[220px]">
+                            {[
+                              entry.customerName,
+                              entry.accountNumber ? `Acct ${entry.accountNumber}` : '',
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
+                          </div>
+                        )}
                         <div className="text-xs text-ink-subtle mt-0.5">
                           {entry.waterType === 'raw' ? 'Raw water' : 'Standard water'} · {dateLabel}
                         </div>
@@ -333,11 +343,21 @@ export function TestLogView({
               return (
                 <article
                   key={entry.id}
-                  className="bg-white border border-line rounded-xl p-4 space-y-3"
+                  className="bg-surface border border-line rounded-xl p-4 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h3 className="text-sm font-semibold text-ink">{entry.categoryName}</h3>
+                      {(entry.customerName || entry.accountNumber) && (
+                        <p className="text-xs text-ink-muted mt-0.5 truncate">
+                          {[
+                            entry.customerName,
+                            entry.accountNumber ? `Acct ${entry.accountNumber}` : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </p>
+                      )}
                       <p className="text-xs text-ink-subtle mt-0.5">
                         {entry.waterType === 'raw' ? 'Raw water' : 'Standard'} · {dateLabel} ·{' '}
                         {entry.tariffVersion}
@@ -413,7 +433,7 @@ export function TestLogView({
           onClick={() => setEditing(null)}
         >
           <div
-            className="w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-xl border border-line overflow-hidden"
+            className="w-full sm:max-w-lg bg-surface rounded-t-2xl sm:rounded-xl border border-line overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-line">
@@ -450,7 +470,7 @@ export function TestLogView({
                   value={actualInput}
                   onChange={(e) => setActualInput(e.target.value)}
                   placeholder="Enter total on actual bill"
-                  className="w-full min-h-[44px] px-3.5 py-2.5 text-sm font-mono tabular-nums bg-white border border-line-strong rounded-lg text-ink"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-sm font-mono tabular-nums bg-surface border border-line-strong rounded-lg text-ink"
                 />
               </div>
 
@@ -463,7 +483,7 @@ export function TestLogView({
                   type="date"
                   value={billDateInput}
                   onChange={(e) => setBillDateInput(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-line-strong rounded-lg text-ink"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-surface border border-line-strong rounded-lg text-ink"
                 />
               </div>
 
@@ -477,7 +497,7 @@ export function TestLogView({
                   value={notesInput}
                   onChange={(e) => setNotesInput(e.target.value)}
                   placeholder="e.g. Fixed charge appeared on bill, or rate differs from 2023 reference"
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-line-strong rounded-lg text-ink resize-y"
+                  className="w-full px-3.5 py-2.5 text-sm bg-surface border border-line-strong rounded-lg text-ink resize-y"
                 />
               </div>
 
@@ -520,7 +540,7 @@ export function TestLogView({
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="min-h-[42px] px-4 py-2 text-sm font-medium text-ink bg-white border border-line-strong rounded-lg cursor-pointer"
+                className="min-h-[42px] px-4 py-2 text-sm font-medium text-ink bg-surface border border-line-strong rounded-lg cursor-pointer"
               >
                 Cancel
               </button>
@@ -545,7 +565,7 @@ export function TestLogView({
           onClick={() => setConfirmClearOpen(false)}
         >
           <div
-            className="w-full max-w-sm bg-white rounded-xl border border-line p-5 space-y-4"
+            className="w-full max-w-sm bg-surface rounded-xl border border-line p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div>
@@ -559,7 +579,7 @@ export function TestLogView({
               <button
                 type="button"
                 onClick={() => setConfirmClearOpen(false)}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium text-ink bg-white border border-line-strong rounded-lg cursor-pointer"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium text-ink bg-surface border border-line-strong rounded-lg cursor-pointer"
               >
                 Cancel
               </button>
