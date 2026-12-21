@@ -30,13 +30,33 @@ function writeJson<T>(key: string, value: T): void {
   }
 }
 
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+/** Structural check so a corrupted or hand-edited saved schedule falls back to defaults instead of crashing. */
+export function isValidSchedule(s: unknown): s is TariffSchedule {
+  const x = s as TariffSchedule | null;
+  if (!x || typeof x !== 'object') return false;
+  if (typeof x.version !== 'string' || !Array.isArray(x.standardCategories) || !Array.isArray(x.rawWaterCategories)) return false;
+  if (!x.globalCharges || !Array.isArray(x.globalCharges.levies)) return false;
+  const bandsOk = (bands: unknown) =>
+    Array.isArray(bands) &&
+    bands.length > 0 &&
+    bands.every(
+      (b, i) =>
+        b && isNum(b.rateUsd) && b.rateUsd >= 0 &&
+        (i === bands.length - 1 ? b.blockSize === null || isNum(b.blockSize) : isNum(b.blockSize) && b.blockSize > 0)
+    );
+  return (
+    x.standardCategories.every(
+      (c) => c && typeof c.id === 'string' && bandsOk(c.bands) && isNum(c.fixedChargeUsd) && isNum(c.minimumChargeUsd)
+    ) && x.rawWaterCategories.every((c) => c && typeof c.id === 'string' && isNum(c.rateUsdPerMl))
+  );
+}
+
 export function loadActiveSchedule(): TariffSchedule {
   const defaultSchedule = createDefaultTariffSchedule();
   const saved = readJson<TariffSchedule | null>(KEYS.activeSchedule, null);
-  if (!saved || !Array.isArray(saved.standardCategories) || !Array.isArray(saved.rawWaterCategories)) {
-    return defaultSchedule;
-  }
-  return saved;
+  return isValidSchedule(saved) ? saved : defaultSchedule;
 }
 
 export function saveActiveSchedule(schedule: TariffSchedule): void {
@@ -48,7 +68,8 @@ export function loadScheduleHistory(): TariffSchedule[] {
   if (!saved || !Array.isArray(saved) || saved.length === 0) {
     return [createDefaultTariffSchedule()];
   }
-  return saved;
+  const valid = saved.filter(isValidSchedule);
+  return valid.length > 0 ? valid : [createDefaultTariffSchedule()];
 }
 
 export function saveScheduleHistory(history: TariffSchedule[]): void {

@@ -5,6 +5,8 @@ import {
   ChargeLine,
   Currency,
   ExchangeRateConfig,
+  FixedChargePeriod,
+  LevyBase,
   TariffBand,
   TariffSchedule,
   TestLogEntry,
@@ -88,6 +90,8 @@ export interface StandardCalculationInput {
   arrearsCurrency: Currency;
   otherChargesUsd?: number;
   printedConsumption?: number | null;
+  /** Months covered by this bill. Scales per-month / per-year fixed charges. Defaults to 1. */
+  billingMonths?: number;
   customerName?: string;
   accountNumber?: string;
 }
@@ -187,6 +191,7 @@ export function calculateStandardBill(input: StandardCalculationInput): Calculat
     arrearsCurrency,
     otherChargesUsd = 0,
     printedConsumption = null,
+    billingMonths = 1,
     customerName = '',
     accountNumber = '',
   } = input;
@@ -209,6 +214,9 @@ export function calculateStandardBill(input: StandardCalculationInput): Calculat
   }
   if (!Number.isFinite(otherChargesUsd)) {
     return { ok: false, error: 'Other charges must be a valid number.' };
+  }
+  if (!Number.isFinite(billingMonths) || billingMonths <= 0) {
+    return { ok: false, error: 'Months covered by the bill must be a number above zero.' };
   }
 
   const category = schedule.standardCategories.find((c) => c.id === categoryId);
@@ -242,28 +250,40 @@ export function calculateStandardBill(input: StandardCalculationInput): Calculat
     zigPerUsd
   );
 
-  // Fixed charges (global and category-specific — disabled by default)
+  // Fixed charges (global and category-specific — disabled by default).
+  // Period is configurable because ZINWA's real basis is not yet verified.
+  const periodFactor = (p: FixedChargePeriod) =>
+    p === 'per-bill' ? 1 : p === 'per-year' ? billingMonths / 12 : billingMonths;
+  const periodDetail = (p: FixedChargePeriod) =>
+    p === 'per-bill'
+      ? 'Charged once per bill'
+      : p === 'per-year'
+        ? `Annual charge, ${formatNumber(billingMonths, 3)}/12 applied`
+        : `Monthly charge × ${formatNumber(billingMonths, 3)} month(s)`;
   const fixedCharges: ChargeLine[] = [];
   if (schedule.globalCharges.fixedChargeEnabled && schedule.globalCharges.fixedChargeUsd > 0) {
-    const amountUsd = roundMoney(schedule.globalCharges.fixedChargeUsd);
+    const period = schedule.globalCharges.fixedChargePeriod ?? 'per-month';
+    const amountUsd = roundMoney(schedule.globalCharges.fixedChargeUsd * periodFactor(period));
     fixedCharges.push({
       id: 'global-fixed',
       label: schedule.globalCharges.fixedChargeName || 'Fixed Charge',
-      detail: 'Global configured charge',
+      detail: `Global charge. ${periodDetail(period)}`,
       amountUsd,
       amountDisplay: convertFromUsd(amountUsd, resultCurrency, zigPerUsd),
     });
   }
   if (category.fixedChargeEnabled && category.fixedChargeUsd > 0) {
-    const amountUsd = roundMoney(category.fixedChargeUsd);
+    const period = category.fixedChargePeriod ?? 'per-month';
+    const amountUsd = roundMoney(category.fixedChargeUsd * periodFactor(period));
     fixedCharges.push({
       id: `cat-fixed-${category.id}`,
       label: `${category.name} Fixed Charge`,
-      detail: 'Category configured charge',
+      detail: `Category charge. ${periodDetail(period)}`,
       amountUsd,
       amountDisplay: convertFromUsd(amountUsd, resultCurrency, zigPerUsd),
     });
   }
+  const fixedPreUsd = roundMoney(fixedCharges.reduce((sum, ch) => sum + ch.amountUsd, 0));
 
   // Minimum charge adjustment (disabled by default)
   let minimumAdjustment: ChargeLine | null = null;
@@ -271,8 +291,10 @@ export function calculateStandardBill(input: StandardCalculationInput): Calculat
     schedule.globalCharges.minimumChargeEnabled ? schedule.globalCharges.minimumChargeUsd : 0,
     category.minimumChargeEnabled ? category.minimumChargeUsd : 0
   );
-  if (applicableMinUsd > 0 && waterChargeUsd < applicableMinUsd) {
-    const topUpUsd = roundMoney(applicableMinUsd - waterChargeUsd);
+  const minimumBasisUsd =
+    waterChargeUsd + (schedule.globalCharges.minimumChargeBasis === 'water-fixed' ? fixedPreUsd : 0);
+  if (applicableMinUsd > 0 && minimumBasisUsd < applicableMinUsd) {
+    const topUpUsd = roundMoney(applicableMinUsd - minimumBasisUsd);
     minimumAdjustment = {
       id: 'min-adjustment',
       label: schedule.globalCharges.minimumChargeName || 'Minimum Charge Adjustment',
@@ -288,7 +310,12 @@ export function calculateStandardBill(input: StandardCalculationInput): Calculat
   const minDisplay = minimumAdjustment ? minimumAdjustment.amountDisplay : 0;
   const baseForLeviesUsd = roundMoney(waterChargeUsd + fixedSumUsd + minUsd);
 
-  // Levies (disabled by default)
+  // Levies (disabled by default). Percentage levies use their configured base.
+  const levyBaseLabel: Record<LevyBase, string> = {
+    water: 'water charges',
+    'water-fixed': 'water & fixed charges',
+    'water-fixed-minimum': 'water, fixed & minimum charges',
+  };
   const levies: ChargeLine[] = schedule.globalCharges.levies
     .filter(
       (levy) =>
@@ -297,15 +324,22 @@ export function calculateStandardBill(input: StandardCalculationInput): Calculat
         levy.value > 0
     )
     .map((levy) => {
+      const base: LevyBase = levy.base ?? 'water-fixed-minimum';
+      const levyBaseUsd =
+        base === 'water'
+          ? waterChargeUsd
+          : base === 'water-fixed'
+            ? roundMoney(waterChargeUsd + fixedSumUsd)
+            : baseForLeviesUsd;
       const amountUsd = roundMoney(
-        levy.type === 'percentage' ? baseForLeviesUsd * (levy.value / 100) : levy.value
+        levy.type === 'percentage' ? levyBaseUsd * (levy.value / 100) : levy.value
       );
       return {
         id: levy.id,
         label: levy.name,
         detail:
           levy.type === 'percentage'
-            ? `${formatNumber(levy.value)}% of water & fixed charges`
+            ? `${formatNumber(levy.value)}% of ${levyBaseLabel[base]}`
             : `Fixed amount (${formatAmount(levy.value, 'USD')})`,
         amountUsd,
         amountDisplay: convertFromUsd(amountUsd, resultCurrency, zigPerUsd),
@@ -358,6 +392,10 @@ export function calculateStandardBill(input: StandardCalculationInput): Calculat
     );
   }
 
+  if (fixedCharges.length > 1) {
+    warnings.push('Both a global and a category fixed charge are applied. Check this is intended.');
+  }
+
   return {
     ok: true,
     waterType: 'standard',
@@ -371,6 +409,7 @@ export function calculateStandardBill(input: StandardCalculationInput): Calculat
     currentReading,
     consumption,
     unit: 'm³',
+    billingMonths,
     resultCurrency,
     exchangeRate: zigPerUsd ? { ...exchangeRate } : null,
     bandLines,
@@ -597,6 +636,12 @@ export function buildTextSummary(result: CalculationResult): string {
   return lines.join('\n');
 }
 
+/** Text typed by a person: neutralise spreadsheet formulas (=, +, -, @). Never use on numeric columns. */
+function textCell(value: string | null | undefined): string {
+  const str = value ?? '';
+  return /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+}
+
 function escapeCsvCell(value: string | number | null | undefined): string {
   const str = value === null || value === undefined ? '' : String(value);
   if (str.includes('"') || str.includes(',') || str.includes('\n') || str.includes('\r')) {
@@ -646,7 +691,7 @@ export function exportTestLogToCsv(entries: TestLogEntry[]): string {
     return [
       entry.createdAt,
       entry.waterType === 'standard' ? 'Standard Water' : 'Raw Water',
-      entry.categoryName,
+      textCell(entry.categoryName),
       entry.previousReading,
       entry.currentReading,
       entry.consumption,
@@ -656,7 +701,7 @@ export function exportTestLogToCsv(entries: TestLogEntry[]): string {
       hasActual ? entry.actualAmount!.toFixed(2) : '',
       diff !== null ? diff.toFixed(2) : '',
       pctDiff !== null ? pctDiff.toFixed(2) : '',
-      entry.tariffVersion,
+      textCell(entry.tariffVersion),
       entry.tariffEffectiveDate,
       entry.methodUsed === 'progressive'
         ? 'Progressive bands'
@@ -666,10 +711,10 @@ export function exportTestLogToCsv(entries: TestLogEntry[]): string {
       entry.arrearsOriginal.toFixed(2),
       entry.arrearsCurrency,
       entry.exchangeRateSnapshot?.zigPerUsd ?? '',
-      entry.exchangeRateSnapshot?.source ?? '',
+      textCell(entry.exchangeRateSnapshot?.source),
       entry.exchangeRateSnapshot?.effectiveDate ?? '',
       entry.actualBillDate,
-      entry.notes,
+      textCell(entry.notes),
     ]
       .map(escapeCsvCell)
       .join(',');

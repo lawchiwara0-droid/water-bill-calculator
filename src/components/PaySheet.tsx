@@ -13,6 +13,13 @@ interface PaySheetProps {
 }
 
 type SheetMode = 'channels' | 'demo';
+
+/**
+ * The demo checkout imitates mobile-money and bank checkout screens. It processes nothing, but a realistic
+ * checkout can make customers think a bill was paid. It is OFF unless the build sets VITE_ENABLE_DEMO_CHECKOUT=true
+ * (use it only for demonstrations to ZINWA or payment providers).
+ */
+const DEMO_CHECKOUT_ENABLED = import.meta.env.VITE_ENABLE_DEMO_CHECKOUT === 'true';
 type DemoMethod = 'ecocash' | 'onemoney' | 'zipit' | 'bank';
 type DemoStep = 'select' | 'details' | 'confirm';
 
@@ -27,6 +34,7 @@ export function PaySheet({
   defaultAccountRef = '',
 }: PaySheetProps) {
   const [mode, setMode] = useState<SheetMode>('channels');
+  const activeMode: SheetMode = DEMO_CHECKOUT_ENABLED ? mode : 'channels';
   const [billerCode, setBillerCode] = useState('');
   const [copyStatus, setCopyStatus] = useState('');
 
@@ -138,6 +146,7 @@ export function PaySheet({
         </div>
 
         {/* Mode switch: Real channel steps vs Prototype demo flow */}
+        {DEMO_CHECKOUT_ENABLED && (
         <div className="grid grid-cols-2 gap-1 p-1 bg-canvas border border-line rounded-full mb-3">
           <button
             type="button"
@@ -166,6 +175,7 @@ export function PaySheet({
             Demo checkout preview
           </button>
         </div>
+        )}
 
         <div className="rounded-xl bg-notice-bg text-notice-ink px-3.5 py-2.5 text-[13px] leading-relaxed flex items-start gap-2">
           <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
@@ -176,7 +186,7 @@ export function PaySheet({
           </span>
         </div>
 
-        {mode === 'channels' && (
+        {activeMode === 'channels' && (
           <div>
             {/* EcoCash */}
             <div className="border-[1.5px] border-line rounded-[18px] p-3.5 mt-3">
@@ -287,7 +297,7 @@ export function PaySheet({
           </div>
         )}
 
-        {mode === 'demo' && (
+        {activeMode === 'demo' && (
           <div className="mt-3 space-y-3 pb-2">
             {demoStep === 'select' && (
               <>

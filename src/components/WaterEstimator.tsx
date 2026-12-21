@@ -68,6 +68,7 @@ export function WaterEstimator({
   const [arrearsInput, setArrearsInput] = useState<string>('');
   const [otherInput, setOtherInput] = useState<string>('');
   const [billConsInput, setBillConsInput] = useState<string>('');
+  const [monthsInput, setMonthsInput] = useState<string>('1');
   const [customerNameInput, setCustomerNameInput] = useState<string>('');
   const [accountNumberInput, setAccountNumberInput] = useState<string>('');
   const [includeIdentityOnShare, setIncludeIdentityOnShare] = useState<boolean>(false);
@@ -132,6 +133,7 @@ export function WaterEstimator({
     const arrears = arrearsInput.trim() === '' ? 0 : Number(arrearsInput);
     const other = otherInput.trim() === '' ? 0 : Number(otherInput);
     const printedCons = billConsInput.trim() === '' ? null : Number(billConsInput);
+    const months = monthsInput.trim() === '' ? 1 : Number(monthsInput);
 
     return calculateStandardBill({
       schedule,
@@ -144,6 +146,7 @@ export function WaterEstimator({
       arrearsCurrency: 'USD',
       otherChargesUsd: other,
       printedConsumption: printedCons,
+      billingMonths: months,
       customerName: customerNameInput,
       accountNumber: accountNumberInput,
     });
@@ -154,6 +157,7 @@ export function WaterEstimator({
     arrearsInput,
     otherInput,
     billConsInput,
+    monthsInput,
     customerNameInput,
     accountNumberInput,
     schedule,
@@ -447,6 +451,22 @@ export function WaterEstimator({
               placeholder="Optional cross-check"
               className="w-full min-h-[44px] px-3 py-2.5 text-base font-semibold font-mono tabular-nums bg-transparent border-[1.5px] border-line rounded-[14px] text-ink placeholder:text-ink-muted placeholder:font-medium"
             />
+          </div>
+          <div className="mt-3">
+            <label htmlFor="bc-months" className="block text-[13px] font-semibold text-ink-muted mb-1.5">
+              Months covered by this bill
+            </label>
+            <input
+              id="bc-months"
+              type="number"
+              inputMode="decimal"
+              min="0"
+              step="any"
+              value={monthsInput}
+              onChange={(e) => setMonthsInput(e.target.value)}
+              className="w-full min-h-[44px] px-3 py-2.5 text-base font-semibold font-mono tabular-nums bg-transparent border-[1.5px] border-line rounded-[14px] text-ink"
+            />
+            <p className="text-xs text-ink-muted mt-1.5">Only affects fixed charges, if any are configured.</p>
           </div>
         </details>
 
